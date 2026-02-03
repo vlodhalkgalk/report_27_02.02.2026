@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Еженедельный отчёт для Совета директоров</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b4e 100%);
+            color: #fff;
+            padding: 40px 30px;
+            line-height: 1.5;
+        }
+        
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #8b5cf6;
+        }
+        
+        .logo { width: 180px; height: auto; margin-bottom: 30px; }
+        
+        .header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+        
+        .header .date { font-size: 16px; color: #c4b5fd; font-weight: 400; letter-spacing: 1px; }
+        
+        .section {
+            background: rgba(139, 92, 246, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #a78bfa;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(139, 92, 246, 0.4);
+        }
+        
+        .subsection { margin-bottom: 25px; }
+        .subsection:last-child { margin-bottom: 0; }
+        
+        .subsection-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #c4b5fd;
+            margin-bottom: 12px;
+            background: rgba(139, 92, 246, 0.15);
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+        
+        .item { padding: 8px 0; font-size: 15px; color: #e9d5ff; margin-left: 15px; }
+        .highlight { color: #fff; font-weight: 600; }
+        
+        .metric {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(139, 92, 246, 0.2);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #a78bfa;
+            margin: 3px 3px 3px 0;
+            font-size: 14px;
+        }
+        
+        .status-negative { color: #f87171; }
+        .positive { color: #34d399; }
+        .negative { color: #f87171; }
+        .red-alert { color: #f87171; font-weight: 700; }
+        
+        .financial-summary {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(139, 92, 246, 0.1) 100%);
+            border: 1px solid #8b5cf6;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .financial-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+            font-size: 15px;
+        }
+        
+        .financial-row:last-child { border-bottom: none; }
+        .financial-label { font-weight: 500; color: #c4b5fd; }
+        .financial-value { font-weight: 700; font-size: 18px; }
+        
+        .total-row {
+            background: rgba(139, 92, 246, 0.2);
+            padding: 18px !important;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+        
+        .total-row .financial-label { font-size: 17px; color: #a78bfa; font-weight: 600; }
+        .total-row .financial-value { font-size: 22px; }
+        
+        .event-card {
+            background: rgba(139, 92, 246, 0.12);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-left: 3px solid #8b5cf6;
+        }
+        
+        .event-date { color: #a78bfa; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+        .event-title { color: #fff; font-weight: 600; font-size: 16px; }
+        
+        .info-box {
+            background: rgba(139, 92, 246, 0.15);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 3px solid #8b5cf6;
+            font-size: 14px;
+            color: #c4b5fd;
+        }
+        
+        a { color: #a78bfa; text-decoration: none; }
+        a:hover { color: #c4b5fd; text-decoration: underline; }
+        
+        @media (max-width: 968px) {
+            .header h1 { font-size: 36px; }
+            body { padding: 30px 15px; }
+            .section { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://raw.githubusercontent.com/vlodhalkgalk/SD_photo/3213a11178e5004952bf6194ec1a29b92597d1a6/%D0%BB%D0%BE%D0%B3%D0%BE%202.png" alt="Логотип" class="logo">
+            <h1>Еженедельный отчёт</h1>
+            <div class="date">для Совета директоров • 27.01.2026 – 02.02.2026</div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Предстоящие мероприятия</h2>
+            <div class="subsection">
+                <div class="event-card">
+                    <div class="event-date">25 февраля</div>
+                    <div class="event-title">Инвест-ужин</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Сообщество</h2>
+            <div class="subsection">
+                <div class="item">Количество платящих ЧФ <span class="red-alert">28</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Продления</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">На продлении (не выходят на связь)</h3>
+                <div class="item">Примаченко А. <span class="metric">1 000 000 ₽</span></div>
+                <div class="item">Мартюшев М. <span class="metric">1 000 000 ₽</span></div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Ожидание оплаты в феврале</h3>
+                <div class="item">Борисов Д. <span class="metric">800 000 ₽</span></div>
+                <div class="item">Соболев А. (3/3) <span class="metric">250 000 ₽</span></div>
+                <div class="item">Гуляев Н. (3/4) <span class="metric">225 000 ₽</span></div>
+                <div class="item">Яхияев Д. (2/4) <span class="metric">$3 000</span></div>
+                <div class="item">Лоскутов В. (2/2) <span class="metric">500 000 ₽</span></div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Задолженность по оплате</h3>
+                <div class="item">Ефимов А. <span class="metric status-negative">200 000 ₽</span></div>
+                <div class="item">Шурыгин И. <span class="metric status-negative">562 500 ₽</span></div>
+                <div class="item">Гасанов М. <span class="metric status-negative">500 000 ₽</span></div>
+                <div class="item" style="margin-top: 15px;">Общая задолженность <span class="red-alert">1 262 500 ₽</span></div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Итоги</h3>
+                <div class="item">Поступления по продлениям <span class="metric">0 ₽</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">PDP</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">Статистика</h3>
+                <div class="item">В процессе оформления <span class="highlight">Лекторович С.</span> и <span class="highlight">Генкулов С.</span></div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Трекинг, проведено встреч</h3>
+                <div class="item">Мельников А.</div>
+                <div class="item">Тарасенко А.</div>
+                <div class="item">Яхияев Д.</div>
+                <div class="item">Генкулов С.</div>
+                <div class="item">Макиенко С.</div>
+                <div class="item">Калетин А.</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Проектный офис</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">Pipeline</h3>
+                <div class="item">Новых проектов <span class="metric">2</span></div>
+                <div class="item">Pre-scoring <span class="metric">2</span></div>
+                <div class="item">Scoring <span class="metric">1</span></div>
+                <div class="item">Due Diligence <span class="metric">0</span></div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Встречи с проектами</h3>
+                <div class="item">Нет</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Отказ (3 проекта)</h3>
+                <div class="item">Чарыш <span style="color: #c4b5fd; font-size: 14px;">(строительство коттеджного поселка в Алтайском крае)</span></div>
+                <div class="item">Terminal <span style="color: #c4b5fd; font-size: 14px;">(персональные облачные витрины, где каждый человек зарабатывает на рекомендациях товаров и услуг)</span></div>
+                <div class="item">ГОСТ Ассистент AI <span style="color: #c4b5fd; font-size: 14px;">(покупка доли в УК цифровой платформы на основе ИИ для работы с нормативно-технической документацией)</span></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Упаковка</h2>
+            <div class="subsection">
+                <h3 class="subsection-title">ГАБ Ташкент</h3>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">На сборе</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">LOFT228</h3>
+                <div class="item">Проект получит в марте проектное финансирование от Сбербанка</div>
+                <div class="item">Заканчиваем сбор ДС до февраля</div>
+                <div class="item">До конца февраля необходимо выкупить Широковского В. — инвестиции <span class="metric">10 млн ₽</span></div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Сургут</h3>
+                <div class="item">Готовим анализ инвестиционного предложения</div>
+                <div class="item">Оцениваем основные средства и просматриваем варианты залога</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Спа Солюкс</h3>
+                <div class="item">Смена юр. адреса Акционерного Общества</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Портфельные компании</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">Технопарк</h3>
+                <div class="item">Выплата дивидендов за 4 кв 2025 г.</div>
+                <div class="item">Подготовили бюджет на 3 года в 3 разных вариантах</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Бани</h3>
+                <div class="item">Выплата дивидендов за 4 кв 2025 г.</div>
+                <div class="item">Подготавливаем денежный поток инвестора на год</div>
+            </div>
+
+            <div class="subsection">
+                <h3 class="subsection-title">Заноза</h3>
+                <div class="item">Проверяем отчетность, перемещение наличных денежных средств</div>
+            </div>
+        </div>
+
+        <div class="financial-summary">
+            <h2 class="section-title" style="margin-bottom: 30px;">Итоги недели: финансовый результат</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">Поступления</h3>
+                <div class="financial-row">
+                    <span class="financial-label">Продажа</span>
+                    <span class="financial-value">0 ₽</span>
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Продление (плановые платежи в рамках рассрочки)</span>
+                    <span class="financial-value">0 ₽</span>
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Комиссия</span>
+                    <span class="financial-value positive">75 765 ₽</span>
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Прочие услуги</span>
+                    <span class="financial-value">0 ₽</span>
+                </div>
+                <div class="financial-row total-row">
+                    <span class="financial-label">Всего поступлений</span>
+                    <span class="financial-value positive">75 765 ₽</span>
+                </div>
+            </div>
+
+            <div class="subsection" style="margin-top: 30px;">
+                <h3 class="subsection-title">Операционные расходы</h3>
+                <div class="financial-row">
+                    <span class="financial-label">ФОТ команды</span>
+                    <span class="financial-value">37 914 ₽</span>
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Налоги</span>
+                    <span class="financial-value">4 929 ₽</span>
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Расходы на вход в проекты</span>
+                    <span class="financial-value">0 ₽</span>
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Производственные расходы</span>
+                    <span class="financial-value">2 000 ₽</span>
+                </div>
+                <div class="financial-row">
+                    <span class="financial-label">Организация мероприятий</span>
+                    <span class="financial-value">0 ₽</span>
+                </div>
+                <div class="financial-row total-row">
+                    <span class="financial-label">Всего расходов</span>
+                    <span class="financial-value negative">44 843 ₽</span>
+                </div>
+            </div>
+
+            <div class="financial-row total-row" style="margin-top: 30px; background: rgba(52, 211, 153, 0.2);">
+                <span class="financial-label">Чистый денежный поток</span>
+                <span class="financial-value positive">30 922 ₽</span>
+            </div>
+
+            <div class="financial-row total-row" style="margin-top: 20px; background: rgba(139, 92, 246, 0.25);">
+                <span class="financial-label">Остаток денежных средств</span>
+                <span class="financial-value">1 508 619 ₽</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
